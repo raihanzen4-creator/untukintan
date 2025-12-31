@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan Cinta 2025 💕</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            /* ✅ BACKGROUND FOTO KERASAN */
+            background: linear-gradient(rgba(75, 20, 32, 0.85), rgba(253,242,248,0.85)), 
+                        url('WhatsApp-Image-2025-12-23-at-16.24.25.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Brush Script MT', cursive, serif;
+            color: #4a2c3b; overflow-x: hidden; min-height: 100vh;
+        }
+        
+        /* Semua card sekarang punya background putih transparan */
+        .photo-card, .timeline-content, .love-content, .caption-content,
+        .hero, .closing-section {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .handwriting { font-size: clamp(2.5rem, 8vw, 6rem); color: #d97706; }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 3rem;
+            background: linear-gradient(45deg, #ec4899, #f59e0b); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        /* LOADING SCREEN - Background overlay */
+        .loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(45deg, rgba(255,179,217,0.95), rgba(255,236,210,0.95));
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: opacity 1s ease-out;
+        }
+        
+        .opening-title {
+            font-size: clamp(3rem, 12vw, 8rem); color: #ec4899; text-shadow: 0 0 30px rgba(236,72,153,0.8);
+            animation: fadeInUp 2s ease-out;
+        }
+        .opening-subtitle {
+            font-size: clamp(1.5rem, 5vw, 3rem); color: #d97706; margin-top: 1rem;
+            animation: fadeInUp 2s ease-out 0.5s both; text-shadow: 0 0 20px rgba(217,119,6,0.5);
+        }
+
+        /* MUSIC OVERLAY */
+        .music-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.95); display: flex; justify-content: center; align-items: center;
+            z-index: 3000;
+        }
+        .music-overlay.hidden { display: none !important; }
+        .music-btn {
+            background: linear-gradient(45deg, #ec4899, #f59e0b); color: white; border: none;
+            padding: 3rem 5rem; font-size: 2rem; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 25px 50px rgba(236, 72, 153, 0.6); transition: all 0.3s ease;
+            font-family: 'Brush Script MT', cursive; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            touch-action: manipulation;
+        }
+        .music-btn:active { transform: scale(0.95); box-shadow: 0 15px 30px rgba(236, 72, 153, 0.4); }
+
+        /* MAIN CONTENT */
+        .main-content { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+        .main-content.hidden { display: none; }
+        .hero { 
+            text-align: center; padding: 4rem 2rem; margin-bottom: 4rem;
+            background: rgba(224, 107, 162, 0.92); backdrop-filter: blur(15px);
+        }
+        .hero-title { margin-bottom: 1rem; animation: zoomIn 2s ease-out; }
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem); color: #521515; max-width: 600px;
+            margin: 0 auto; line-height: 1.6;
+        }
+
+        /* GALLERY */
+        .gallery { margin: 4rem 0; }
+        .photo-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-top: 2rem;
+        }
+        .photo-card {
+            position: relative; border-radius: 25px; overflow: hidden; cursor: pointer;
+            transition: all 0.4s ease; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .photo-card:hover {
+            transform: translateY(-15px) scale(1.03); box-shadow: 0 30px 60px rgba(236,72,153,0.4);
+        }
+        .photo-card img {
+            width: 100%; height: 280px; object-fit: cover; transition: transform 0.4s ease;
+        }
+        .photo-card:hover img { transform: scale(1.12); }
+
+        .photo-card video {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.photo-card:hover video {
+    transform: scale(1.12);
+}
+
+
+        /* CAPTION MODAL */
+        .caption-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .caption-modal.active { opacity: 1; visibility: visible; }
+        .caption-content {
+            padding: 3.5rem; max-width: 90vw; max-height: 80vh; overflow-y: auto;
+            transform: scale(0.8); transition: transform 0.3s ease;
+        }
+        .caption-modal.active .caption-content { transform: scale(1); }
+        .caption-text {
+            font-size: 1.4rem; color: #ec4899; margin-bottom: 2rem; line-height: 1.7;
+        }
+
+        /* TIMELINE */
+        .timeline { margin: 6rem 0; position: relative; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+            width: 6px; height: 100%; background: linear-gradient(to bottom, #ec4899, #f59e0b);
+        }
+        .timeline-container {
+            display: flex; flex-direction: column; gap: 3rem; max-width: 1000px; margin: 0 auto;
+        }
+        .timeline-item { display: flex; align-items: center; position: relative; animation: slideInUp 1s ease-out; }
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+        .timeline-dot {
+            width: 25px; height: 25px; background: linear-gradient(45deg, #ec4899, #f59e0b);
+            border-radius: 50%; position: absolute; left: 50%; transform: translateX(-50%);
+            z-index: 2; box-shadow: 0 0 25px rgba(236, 72, 153, 0.7);
+        }
+        .timeline-content {
+            padding: 2.5rem; width: 45%; text-align: center; border-radius: 20px;
+        }
+        .timeline-content h3 { 
+            color: #ec4899; margin-bottom: 1rem; font-size: 1.5rem; 
+            text-shadow: 0 2px 4px rgba(44, 5, 5, 0.1);
+        }
+
+        /* LOVE MODAL */
+        .love-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(20px);
+            display: flex; justify-content: center; align-items: center; z-index: 2500;
+        }
+        .love-modal.hidden { display: none; }
+        .love-content {
+            text-align: center; padding: 4rem; max-width: 90vw; position: relative;
+            border-radius: 35px; box-shadow: 0 30px 80px rgba(236,72,153,0.5);
+        }
+        .love-hearts::before {
+            content: '💖💕💗💖💕'; position: absolute; top: -25px; left: 50%;
+            transform: translateX(-50%); font-size: 2.5rem; animation: bounce 2s infinite;
+        }
+        .love-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ec4899, #f59e0b); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .love-message { 
+            font-size: 1.4rem; line-height: 1.7; margin-bottom: 2.5rem; color: #4a2c3b; 
+        }
+        .love-btn {
+            background: linear-gradient(45deg, #ec4899, #f59e0b); color: white; border: none;
+            padding: 1.2rem 2.5rem; font-size: 1.3rem; border-radius: 50px; cursor: pointer;
+            font-family: 'Brush Script MT', cursive; box-shadow: 0 15px 40px rgba(236,72,153,0.5);
+        }
+
+        /* CLOSING */
+        .closing-section {
+            padding: 5rem 2rem; text-align: center; margin-top: 5rem;
+            background: rgba(236,72,153,0.95); border-radius: 30px 30px 0 0;
+        }
+        .closing-title {
+            font-size: clamp(2.5rem, 8vw, 5.5rem); margin-bottom: 1.5rem;
+            text-shadow: 0 0 25px rgba(238, 146, 207, 0.8); color: rgb(221, 121, 221);
+        }
+        .closing-text {
+            font-size: 1.4rem; margin-bottom: 3rem; max-width: 700px;
+            margin-left: auto; margin-right: auto; line-height: 1.7; color: rgb(177, 61, 138);
+        }
+        .cta-button {
+            background: rgba(255,255,255,0.95); color: #ec4899; border: 4px solid white;
+            padding: 1.5rem 4rem; font-size: 1.7rem; border-radius: 60px; cursor: pointer;
+            font-family: 'Brush Script MT', cursive; font-weight: bold; transition: all 0.4s ease;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3); text-shadow: none;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05); box-shadow: 0 30px 70px rgba(0,0,0,0.4);
+            background: #fef3c7;
+        }
+
+        /* CONFETTI & HEARTS */
+        #confettiContainer, #hearts {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 500;
+        }
+        .confetti, .floating-heart {
+            position: absolute; font-size: 1.8rem; pointer-events: none;
+            animation: confettiFall linear infinite; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        @keyframes bounce {
+            0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        /* MOBILE PERFECT */
+        @media (max-width: 768px) {
+            .timeline::before { left: 35px; width: 5px; }
+            .timeline-item { flex-direction: column !important; align-items: flex-start !important; }
+            .timeline-dot { left: 35px; }
+            .timeline-content { width: 100%; margin-left: 70px; margin-top: 1rem; }
+            .photo-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            body { background-attachment: scroll; } /* Fix parallax di mobile */
+        }
+
+        /* HILANGKAN GARIS TIMELINE TENGAH */
+.timeline::before,
+.timeline::after,
+.timeline-line,
+.vertical-line {
+    display: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+}
+
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="musicOverlay" class="music-overlay">
+        <button id="playMusic" class="music-btn">🎵 Mulai Musik 💖</button>
+    </div>
+
+    <div id="loadingScreen" class="loading-screen">
+        <div id="hearts"></div>
+        <h1 class="opening-title">Kenangan Kita</h1>
+        <p class="opening-subtitle">Tahun 2025 💕</p>
+    </div>
+
+    <main id="mainContent" class="main-content hidden">
+        <section class="hero">
+            <h1 class="hero-title handwriting">Untukmu, INTAN AYU WIJAYA</h1>
+            <p class="hero-subtitle">Sedikti momen indah diakhir tahun</p>
+        </section>
+
+        <section class="gallery">
+            <h2 class="section-title handwriting">Galeri Kenangan Kita</h2>
+           <div class="photo-grid">
+            <div class="photo-card" data-caption="Momen bergerak yang selalu bikin aku senyum 🤍">
+    <video src="v1.mp4"
+           muted
+           loop
+           playsinline
+           preload="metadata"></video>
+</div>
+
+<div class="photo-card" data-caption="Bukan hanya foto, tapi kenangan yang hidup 💕">
+    <video src="v2.mp4"
+           muted
+           loop
+           playsinline
+           preload="metadata"></video>
+</div>
+
+    <div class="photo-card" data-caption="Bertemu di akhir tahun, berharap berjalan lebih lama ">
+        <img src="14.jpeg" alt="Kenangan Januari" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Kamu datang tanpa janji, tapi menetap di pikiranku 💭">
+        <img src="2.jpeg" alt="Kenangan Maret" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Perasaan yang tumbuh tanpa disadari 💕">
+        <img src="3.jpeg" alt="Kenangan Juni" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Tertawa tanpa alasan, bahagia apa adanya ❤️">
+        <img src="4.jpeg" alt="Kenangan Agustus" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Obrolan pertama yang terasa hangat dan jujur ☕💕">
+        <img src="9.jpeg" alt="Kenangan November" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Tanpa rencana, tapi nyaman 💖">
+        <img src="6.jpeg" alt="Kenangan Desember" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Tawa kecil yang perlahan jadi kebiasaan 😊">
+        <img src="7.jpeg" alt="Kenangan Desember" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Awal sederhana, tapi rasanya langsung berbeda ✨">
+        <img src="8.jpeg" alt="Kenangan Desember" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption=" Waktu singkat, tapi rasanya cepat dekat 🌙">
+        <img src="13.jpeg" alt="Kenangan Desember" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Aku mulai terbiasa dengan hadirmu 🌸">
+        <img src="5.jpeg" alt="Kenangan Desember" loading="lazy">
+    </div>
+    <div class="photo-card" data-caption="Tidak lama bertemu, tapi rasanya sudah lama kenal 🤍">
+    <img src="11.jpeg" alt="Kenangan Akhir Tahun" loading="lazy">
+</div>
+<div class="photo-card" data-caption=" Bersamamu, hal sederhana jadi terasa istimewa ✨">
+    <img src="12.jpeg" alt="Kenangan Penutup Tahun" loading="lazy">
+</div>
+
+</div>
+        </section>
+
+        <section class="timeline">
+            <h2 class="section-title handwriting">Pesan terbaik untuk 2026
+            </h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>✨ Pesan Terbaik untuk 2026 ✨</h3>
+                        <p>“Semoga 2026 menjadi tahun di mana kita tumbuh bersama.
+Lebih banyak tawa, lebih sedikit ragu.
+Lebih banyak saling memahami, dan tetap memilih satu sama lain
+di setiap keadaan.”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>🌸 Untuk 2026</h3>
+                        <p>“Bukan tentang siapa yang paling sempurna,
+tapi siapa yang mau bertahan dan belajar bersama.
+Semoga di 2026, kita tetap saling genggam
+meski dunia tak selalu ramah.”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>💫 2026, Kita</h3>
+                        <p>P“Tidak perlu janji berlebihan.
+Cukup tetap ada, saling jujur,
+dan berjalan bersama sejauh yang kita bisa.”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>💍 Harapan untuk 2026</h3>
+                        <p>“Semoga di tahun ini,
+kita lebih kuat dari ego,
+lebih sabar dari emosi,
+dan tetap saling memilih
+meski lelah dan jarak pernah datang.”</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="loveModal" class="love-modal hidden">
+        <div class="love-content">
+            <div class="love-hearts"></div>
+            <h2 class="love-title handwriting">Aku Bangga Punya Kamu! 🧡</h2>
+            <p class="love-message">Kamu adalah bukti bahwa cinta bukan hanya tentang rasa,
+tapi tentang usaha.
+Aku bangga melihatmu berproses, belajar, dan berusaha
+menjadi versi yang lebih baik setiap hari.
+Terima kasih sudah mau tumbuh, bukan hanya untuk dirimu,
+tapi juga untuk kita.!</p>
+            <button id="closeLove" class="love-btn">💖 Tutup 💖</button>
+        </div>
+    </div>
+
+    <footer class="closing-section">
+        <h2 class="closing-title handwriting">Ini Khusus untuk Kamu</h2>
+        <p class="closing-text">Setiap detik bersamamu adalah kenangan indah yang akan kukenang selamanya ANJAYYYYYYYY.</p>
+        <button id="loveButton" class="cta-button">💝 Aku Sayang Kamu 💝</button>
+    </footer>
+
+    <div id="confettiContainer"></div>
+
+    <!-- JS sama persis seperti sebelumnya -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const music = document.getElementById('bgMusic');
+            const musicOverlay = document.getElementById('musicOverlay');
+            const playMusicBtn = document.getElementById('playMusic');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainContent = document.getElementById('mainContent');
+            const confettiContainer = document.getElementById('confettiContainer');
+            const heartsContainer = document.getElementById('hearts');
+            const loveModal = document.getElementById('loveModal');
+            const loveButton = document.getElementById('loveButton');
+            const closeLove = document.getElementById('closeLove');
+
+            playMusicBtn.addEventListener('click', function(e) {
+                e.preventDefault(); e.stopPropagation();
+                music.play();
+                musicOverlay.style.display = 'none';
+            });
+
+            loveButton.addEventListener('click', function() {
+                loveModal.classList.remove('hidden');
+                launchConfetti(100);
+                if (music) music.volume = 0.6;
+            });
+            closeLove.addEventListener('click', function() {
+                loveModal.classList.add('hidden');
+                if (music) music.volume = 1;
+            });
+
+            document.querySelectorAll('.photo-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const caption = this.dataset.caption;
+                    let modal = document.querySelector('.caption-modal');
+                    if (!modal) {
+                        modal = document.createElement('div');
+                        modal.className = 'caption-modal';
+                        modal.innerHTML = `
+                            <div class="caption-content">
+                                <div class="caption-text">${caption}</div>
+                                <button onclick="this.closest('.caption-modal').classList.remove('active'); document.body.style.overflow=''" 
+                                        style="background:#ec4899;color:white;border:none;padding:1.2rem 2.5rem;border-radius:30px;cursor:pointer;font-size:1.2rem;margin-top:1.5rem;font-family:'Brush Script MT',cursive;box-shadow:0 10px 30px rgba(236,72,153,0.4);">Tutup 💕</button>
+                            </div>
+                        `;
+                        document.body.appendChild(modal);
+                    } else {
+                        modal.querySelector('.caption-text').textContent = caption;
+                    }
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            setTimeout(function() {
+                createHearts(heartsContainer);
+                setTimeout(launchConfetti, 1500, 50);
+                setTimeout(function() {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(function() {
+                        loadingScreen.style.display = 'none';
+                        mainContent.classList.remove('hidden');
+                    }, 1000);
+                }, 3500);
+            }, 1000);
+        });
+
+        function createHearts(container) {
+            const hearts = ['💖','💕','💗','💝','💘','🌸'];
+            for(let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 25 + 25) + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }
+        }
+
+        function launchConfetti(count = 30) {
+            const emojis = ['💖','💕','🌸','✨','💫','🎉','❤️','💝'];
+            for(let i = 0; i < count; i++) {
+                setTimeout(() => createConfetti(emojis), i * 50);
+            }
+        }
+
+        function createConfetti(emojis) {
+            const confettiContainer = document.getElementById('confettiContainer');
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            confettiContainer.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 7000);
+        }
+
+        document.addEventListener('mousemove', e => {
+            if(Math.random() < 0.08) {
+                const heart = document.createElement('div');
+                heart.textContent = '💕';
+                heart.style.cssText = `position:fixed;left:${e.clientX}px;top:${e.clientY}px;pointer-events:none;font-size:25px;z-index:1000;animation:fadeInUp 2.5s forwards;opacity:0.8;text-shadow:0 2px 4px rgba(0,0,0,0.3);`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }
+        });
+
+document.querySelectorAll('.photo-card video').forEach(video => {
+    video.parentElement.addEventListener('mouseenter', () => {
+        video.play();
+    });
+    video.parentElement.addEventListener('mouseleave', () => {
+        video.pause();
+        video.currentTime = 0;
+    });
+});
+</script>
+
+    </script>
+</body>
+</html>
+
